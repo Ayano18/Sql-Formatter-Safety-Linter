@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- connect-src 'none': scripts on this page cannot send your query anywhere. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Format MySQL queries and catch dangerous mistakes before you run them. Runs entirely in your browser.">
+  <title>SQL Formatter &amp; Safety Linter</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b7285'/%3E%3Cpath d='M4 5h8M4 8h5M4 11h7' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main class="container-xxl py-3 py-md-4 px-3 px-md-4">
+    <header class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+      <div>
+        <h1>SQL Formatter &amp; Safety Linter</h1>
+        <p class="muted mb-0">Clean up a MySQL query and see what could go wrong before you run it. Your query never leaves this page.</p>
+      </div>
+      <button id="theme" type="button" class="btn btn-quiet btn-sm">Dark theme</button>
+    </header>
+
+    <div class="panel workspace">
+      <section>
+        <div class="pane-bar">
+          <label for="input">Your SQL</label>
+          <select id="samples" class="form-select form-select-sm w-auto" aria-label="Load a sample query">
+            <option value="">Try a sample…</option>
+          </select>
+        </div>
+        <textarea id="input" class="pane" placeholder="Paste a MySQL query here" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      </section>
+
+      <section>
+        <div class="pane-bar">
+          <h2 id="output-title">Formatted</h2>
+          <div class="d-flex gap-2">
+            <button id="download" type="button" class="btn btn-quiet btn-sm" disabled>Download .sql</button>
+            <button id="copy" type="button" class="btn btn-primary btn-sm" disabled>Copy</button>
+          </div>
+        </div>
+        <pre id="output" class="pane" tabindex="0" role="region" aria-labelledby="output-title"></pre>
+      </section>
+    </div>
+
+    <section id="review" class="panel mt-3" data-level="empty">
+      <div class="verdict" role="status">
+        <h2 id="verdict"></h2>
+        <p id="summary" class="mb-0"></p>
+      </div>
+      <div id="findings"></div>
+    </section>
+
+    <footer class="muted small mt-3">
+      MySQL syntax only. The checks read text and do not connect to a database, so no findings does not mean a query is safe to run.
+    </footer>
+  </main>
+</body>
+</html>

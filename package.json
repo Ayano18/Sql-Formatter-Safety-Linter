@@ -1,0 +1,14 @@
+{
+  "name": "sql-formatter-safety-linter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-only MySQL formatter and safety linter",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

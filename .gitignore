@@ -1,0 +1,14 @@
+# Dependencies (none today, but npm would put them here)
+node_modules/
+
+# Personal tool and editor settings
+.claude/
+.vscode/
+
+# Files Windows and macOS create on their own
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Logs
+*.log
