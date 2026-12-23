@@ -2,6 +2,8 @@
 
 Paste a messy MySQL query, get a clean version back, and see what could go wrong **before** you run it.
 
+**[Try it live](https://ayano18.github.io/Sql-Formatter-Safety-Linter/)**
+
 Everything runs in your browser. Your query is never sent anywhere.
 
 ![A one-line query on the left, the formatted version on the right, and four findings below](docs/screenshot.png)
